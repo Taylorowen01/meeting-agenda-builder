@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meeting Agenda Builder</title>
+<style>
+body{font-family:Arial;background:#eff6ff;padding:25px}
+main{max-width:500px;margin:auto;background:white;padding:25px;border-radius:12px}
+input,button{width:100%;padding:12px;margin:8px 0;box-sizing:border-box}
+button{background:#2563eb;color:white;border:0;cursor:pointer}
+li{padding:12px;background:#dbeafe;margin:8px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Meeting Agenda Builder</h1>
+<input id="title" placeholder="Meeting title">
+<input id="topic" placeholder="Agenda topic">
+<input id="duration" type="number" min="1" placeholder="Duration in minutes">
+<button id="add">Add Agenda Item</button>
+<h3>Meeting Agenda</h3>
+<ul id="list"></ul>
+<h3 id="total">Total: 0 minutes</h3>
+<button id="copy">Copy Agenda</button>
+<p id="message"></p>
+</main>
+<script>
+const title=document.getElementById("title");
+const topic=document.getElementById("topic");
+const duration=document.getElementById("duration");
+const list=document.getElementById("list");
+const total=document.getElementById("total");
+const message=document.getElementById("message");
+let agenda=[];
+
+function render(){
+list.innerHTML="";
+agenda.forEach((item,index)=>{
+const li=document.createElement("li");
+li.textContent=item.topic+" — "+item.minutes+" minutes ";
+const btn=document.createElement("button");
+btn.textContent="Remove";
+btn.onclick=()=>{
+agenda.splice(index,1);
+render();
+};
+li.append(btn);
+list.append(li);
+});
+const sum=agenda.reduce((s,item)=>s+item.minutes,0);
+total.textContent="Total: "+sum+" minutes";
+}
+document.getElementById("add").onclick=()=>{
+const t=topic.value.trim();
+const d=Number(duration.value);
+if(!t||duration.value===""||!Number.isInteger(d)||d<=0){
+message.textContent="Enter a valid topic and duration.";
+return;
+}
+agenda.push({topic:t,minutes:d});
+topic.value="";
+duration.value="";
+message.textContent="Agenda item added.";
+render();
+};
+document.getElementById("copy").onclick=async()=>{
+const output="Meeting: "+(title.value.trim()||"Untitled")+
+"\n"+agenda.map((x,i)=>(i+1)+". "+x.topic+" ("+x.minutes+" min)").join("\n");
+try{
+await navigator.clipboard.writeText(output);
+message.textContent="Agenda copied.";
+}catch(e){
+message.textContent="Clipboard unavailable.";
+}
+};
+render();
+</script>
+</body>
+</html>
