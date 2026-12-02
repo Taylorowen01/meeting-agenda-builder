@@ -1,1 +1,12 @@
-# meeting-agenda-builder
+# Meeting Agenda Builder
+
+A simple tool for preparing meeting agendas.
+
+## Features
+- Add agenda topics
+- Organize meeting points
+- Edit agenda items
+- Prepare meeting schedules
+
+## Purpose
+To help users organize meetings effectively.
