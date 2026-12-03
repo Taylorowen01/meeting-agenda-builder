@@ -10,3 +10,5 @@ A simple tool for preparing meeting agendas.
 
 ## Purpose
 To help users organize meetings effectively.
+## Usage
+Create a list of discussion topics and arrange them before a meeting.
