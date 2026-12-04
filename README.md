@@ -12,3 +12,5 @@ A simple tool for preparing meeting agendas.
 To help users organize meetings effectively.
 ## Usage
 Create a list of discussion topics and arrange them before a meeting.
+## Example
+Prepare an agenda for a weekly team meeting.
