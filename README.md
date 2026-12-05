@@ -14,3 +14,5 @@ To help users organize meetings effectively.
 Create a list of discussion topics and arrange them before a meeting.
 ## Example
 Prepare an agenda for a weekly team meeting.
+## Project Goals
+Support organized and productive meetings.
