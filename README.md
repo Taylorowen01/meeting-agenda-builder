@@ -19,3 +19,5 @@ Support organized and productive meetings.
 ## Key Benefits
 - Organized meeting topics
 - Better discussion planning
+## Future Improvements
+- Add estimated durations for agenda items.
