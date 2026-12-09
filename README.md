@@ -21,3 +21,5 @@ Support organized and productive meetings.
 - Better discussion planning
 ## Future Improvements
 - Add estimated durations for agenda items.
+## Usage Tips
+Arrange important discussion topics first.
