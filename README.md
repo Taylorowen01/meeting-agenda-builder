@@ -23,3 +23,5 @@ Support organized and productive meetings.
 - Add estimated durations for agenda items.
 ## Usage Tips
 Arrange important discussion topics first.
+## Testing Checklist
+- [ ] Check whether agenda items can be updated.
